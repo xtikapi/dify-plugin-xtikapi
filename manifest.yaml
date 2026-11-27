@@ -1,0 +1,31 @@
+version: 0.1.0
+type: plugin
+author: xtikapi
+name: xtikapi
+label:
+  en_US: XTikAPI
+  zh_Hans: XTikAPI 社媒数据
+description:
+  en_US: Read public posts, videos, comments, profiles, and trends across 19 social media platforms (Douyin, Xiaohongshu, WeChat, TikTok, YouTube, Instagram, X, Reddit). 229 normalized endpoints, pay per call.
+  zh_Hans: 一把 API Key 读取 19 个国内外社媒平台（抖音、小红书、公众号、视频号、快手、B站、微博、知乎、TikTok、YouTube、Instagram、X、Reddit 等）共 229 个标准化接口，按次付费。
+icon: icon.svg
+resource:
+  memory: 268435456
+  permission:
+    tool:
+      enabled: true
+plugins:
+  tools:
+    - provider/xtikapi.yaml
+meta:
+  version: 0.0.1
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+created_at: 2026-11-26T00:00:00Z
+privacy: PRIVACY.md
+verified: false

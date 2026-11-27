@@ -1,0 +1,34 @@
+identity:
+  author: xtikapi
+  name: xtikapi
+  label:
+    en_US: XTikAPI
+    zh_Hans: XTikAPI 社媒数据
+  description:
+    en_US: Unified social media data API for 19 platforms (Douyin, Xiaohongshu, WeChat, TikTok, YouTube, Instagram, X, Reddit).
+    zh_Hans: 19 个社媒平台统一数据 API（抖音、小红书、公众号、视频号、TikTok、YouTube、Instagram、X、Reddit 等）。
+  icon: icon.svg
+  tags:
+    - social
+    - search
+    - news
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: XTikAPI API Key
+      zh_Hans: XTikAPI API Key
+    placeholder:
+      en_US: dk_your_api_key
+      zh_Hans: dk_你的密钥
+    help:
+      en_US: Get an API key (free trial credit included, no card required) at https://xtikapi.com/settings/apikeys
+      zh_Hans: 前往 https://xtikapi.com/settings/apikeys 获取密钥（新账号送免费试用额度）
+    url: https://xtikapi.com/settings/apikeys
+tools:
+  - tools/find_endpoints.yaml
+  - tools/call_endpoint.yaml
+extra:
+  python:
+    source: provider/xtikapi.py

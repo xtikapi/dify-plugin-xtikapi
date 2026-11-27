@@ -1,0 +1,37 @@
+identity:
+  name: find_endpoints
+  author: xtikapi
+  label:
+    en_US: Find XTikAPI Endpoints (Free)
+    zh_Hans: 搜索 XTikAPI 接口（免费）
+description:
+  human:
+    en_US: Search XTikAPI's 229 endpoints across 19 social platforms to get endpoint IDs, parameters, and USD pricing. Free.
+    zh_Hans: 免费搜索 XTikAPI 覆盖 19 个平台的 229 个接口，获取接口 ID、必填参数和价格。
+  llm: Search XTikAPI's 229 social media endpoints across 19 platforms (Douyin, Xiaohongshu, WeChat, TikTok, YouTube, Instagram, X, Reddit, etc.). Returns endpoint IDs, required parameters, and per-call price in USD. Free.
+parameters:
+  - name: query
+    type: string
+    required: true
+    label:
+      en_US: Search Query
+      zh_Hans: 搜索关键词
+    human_description:
+      en_US: Natural language query, e.g. "douyin comments" or "xiaohongshu search"
+      zh_Hans: 例如 "douyin comments" 或 "wechat_mp posts"
+    llm_description: Keywords describing the platform and data needed (e.g. "douyin video search", "wechat_mp posts list").
+    form: llm
+  - name: platform
+    type: string
+    required: false
+    label:
+      en_US: Platform Filter
+      zh_Hans: 平台过滤
+    human_description:
+      en_US: Optional platform ID (douyin, xiaohongshu, wechat_mp, tiktok, youtube, instagram, x, reddit, etc.)
+      zh_Hans: 可选平台 ID（douyin, xiaohongshu, wechat_mp, tiktok, youtube, x, reddit 等）
+    llm_description: Optional exact platform ID to narrow results.
+    form: llm
+extra:
+  python:
+    source: tools/find_endpoints.py

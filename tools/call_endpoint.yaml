@@ -1,0 +1,49 @@
+identity:
+  name: call_endpoint
+  author: xtikapi
+  label:
+    en_US: Call XTikAPI Endpoint
+    zh_Hans: 调用 XTikAPI 接口
+description:
+  human:
+    en_US: Execute any XTikAPI endpoint by ID and return normalized JSON ($0.002-$0.04 per successful call; errors are free).
+    zh_Hans: 按接口 ID 调用任意 XTikAPI 社媒数据接口，返回统一格式 JSON（$0.002-$0.04/次，出错不扣费）。
+  llm: Call any XTikAPI social media endpoint by ID (discovered via find_endpoints). Pass parameters as a JSON string. Paid per successful call; errors are never charged.
+parameters:
+  - name: endpoint_id
+    type: string
+    required: true
+    label:
+      en_US: Endpoint ID
+      zh_Hans: 接口 ID
+    human_description:
+      en_US: Exact endpoint ID, e.g. douyin.videos.search or tiktok.videos.search
+      zh_Hans: 例如 douyin.videos.search 或 tiktok.videos.search
+    llm_description: Exact XTikAPI endpoint ID (format platform.resource.action).
+    form: llm
+  - name: params_json
+    type: string
+    required: false
+    default: "{}"
+    label:
+      en_US: Parameters (JSON)
+      zh_Hans: 请求参数（JSON）
+    human_description:
+      en_US: JSON object of endpoint parameters, e.g. {"keyword": "ai agents"}
+      zh_Hans: JSON 对象格式参数，例如 {"keyword": "AI工具"}
+    llm_description: JSON string representing the endpoint parameters object.
+    form: llm
+  - name: max_price_usd
+    type: number
+    required: false
+    label:
+      en_US: Max Price (USD)
+      zh_Hans: 单次价格上限（美元）
+    human_description:
+      en_US: Optional safety cap (X-Max-Price header)
+      zh_Hans: 可选防多扣上限（X-Max-Price）
+    llm_description: Optional maximum price in USD to allow for this call.
+    form: form
+extra:
+  python:
+    source: tools/call_endpoint.py
