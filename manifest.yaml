@@ -26,6 +26,16 @@ meta:
     language: python
     version: "3.12"
     entrypoint: main
+  minimum_dify_version: 1.0.0
 created_at: 2026-11-26T00:00:00Z
+tags:
+  - social
+  - search
+  - news
 privacy: PRIVACY.md
+repo: https://github.com/xtikapi/dify-plugin-xtikapi
+contact: support@xtikapi.com
+network:
+  domains:
+    - xtikapi.com
 verified: false

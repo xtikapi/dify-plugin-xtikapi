@@ -29,8 +29,8 @@ parameters:
       en_US: Parameters (JSON)
       zh_Hans: 请求参数（JSON）
     human_description:
-      en_US: JSON object of endpoint parameters, e.g. {"keyword": "ai agents"}
-      zh_Hans: JSON 对象格式参数，例如 {"keyword": "AI工具"}
+      en_US: 'JSON object of endpoint parameters, e.g. {"keyword": "ai agents"}'
+      zh_Hans: 'JSON 对象格式参数，例如 {"keyword": "AI工具"}'
     llm_description: JSON string representing the endpoint parameters object.
     form: llm
   - name: max_price_usd
